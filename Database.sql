@@ -1,0 +1,20 @@
+CREATE DATABASE OrdersDb;
+GO
+USE OrdersDb;
+GO
+
+CREATE TABLE Orders (
+    Id INT IDENTITY PRIMARY KEY,
+    CustomerName NVARCHAR(100),
+    Status NVARCHAR(50) DEFAULT 'Pending',
+    CreatedAt DATETIME2 DEFAULT GETUTCDATE(),
+    TotalAmount DECIMAL(18,2) DEFAULT 0
+);
+
+CREATE TABLE OrderItems (
+    Id INT IDENTITY PRIMARY KEY,
+    OrderId INT REFERENCES Orders(Id) ON DELETE CASCADE,
+    ProductName NVARCHAR(100),
+    Quantity INT,
+    UnitPrice DECIMAL(18,2)
+);
